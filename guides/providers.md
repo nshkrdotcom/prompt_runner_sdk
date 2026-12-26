@@ -120,8 +120,8 @@ Do not put raw unsupported CLI flags such as `sandbox` or `ask_for_approval`
 under `codex_thread_opts`.
 
 Set Claude reasoning effort through `claude_opts`. Core resolves the
-model and its effort through the shared registry. Claude Opus 5.5,
-Sonnet 5.5, Haiku 5.5, and Fable 5.2 accept `low`, `medium`, `high`,
+model and its effort through the shared registry. Claude Opus 5.6,
+Sonnet 5.6, Haiku 5.5, and Fable 5.2 accept `low`, `medium`, `high`,
 `xhigh`, and `max`, with a Claude Code default of `medium`.
 `include_thinking` controls thinking output separately.
 [Claude Code effort settings](https://code.claude.com/docs/en/model-config#adjust-effort-level)

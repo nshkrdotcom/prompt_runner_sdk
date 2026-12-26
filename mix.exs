@@ -48,7 +48,7 @@ defmodule PromptRunner.MixProject do
       local_ground_overrides() ++
       [
         {:jason, "~> 1.4.5"},
-        {:yaml_elixir, "~> 2.12.2"},
+        {:yaml_elixir, "~> 2.13.1"},
         {:mox, "~> 1.3.2", only: :test},
         {:ex_doc, "~> 0.40.5", only: :dev, runtime: false},
         # 1.7.19+ tokenizes Elixir 1.20 sigils; older releases crash on them.

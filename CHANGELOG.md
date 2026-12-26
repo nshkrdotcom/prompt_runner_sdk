@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Update yaml_elixir to 2.13.1 and refresh the Hex lock.
 - Rename the Grok provider key to `:grok`, the option section to `grok_opts`,
   and the CLI path environment variable to `GROK_CLI_PATH`.
 - Require Agent Session Manager 0.18.0, CLI Subprocess Core 0.12.0, and
