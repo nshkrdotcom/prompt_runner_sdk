@@ -1,7 +1,7 @@
 defmodule PromptRunner.MixProject do
   use Mix.Project
 
-  @version "0.14.0"
+  @version "0.15.0"
   @source_url "https://github.com/nshkrdotcom/prompt_runner_sdk"
   @homepage_url "https://hex.pm/packages/prompt_runner_sdk"
   @docs_url "https://hexdocs.pm/prompt_runner_sdk"
@@ -37,11 +37,11 @@ defmodule PromptRunner.MixProject do
 
   defp deps do
     [
-      sibling_dep(:agent_session_manager, "~> 0.18.0", "../agent_session_manager"),
-      sibling_dep(:cli_subprocess_core, "~> 0.12.0", "../cli_subprocess_core"),
+      sibling_dep(:agent_session_manager, "~> 0.19.0", "../agent_session_manager"),
+      sibling_dep(:cli_subprocess_core, "~> 0.13.0", "../cli_subprocess_core"),
       sibling_dep(
         :execution_plane_process,
-        "~> 0.3.6",
+        "~> 0.4.0",
         "../execution_plane/runtimes/execution_plane_process"
       )
     ] ++

@@ -89,9 +89,26 @@ defmodule PromptRunner.SessionTest do
       sdk_opts: %{cli_path: script_path}
     }
 
-    {:ok, stream, close_fun, meta} = Session.start_stream(llm, "say ok")
+    {:ok, stream, close_fun, meta} =
+      Session.start_stream(Map.put(llm, :settlement, true), "say ok")
+
     events = Enum.take(stream, 10)
+
+    assert {:ok, %{decision: :completed, cleanup: %{status: :clean}}} =
+             ASM.await_attempt(meta.attempt)
+
+    {:ok, resumed, close_resumed, next} =
+      Session.resume_stream(Map.put(llm, :settlement, true), meta, "again")
+
+    refute meta.attempt.attempt_id == next.attempt.attempt_id
     close_fun.()
+    assert Process.alive?(next.session)
+    Enum.to_list(resumed)
+
+    assert {:ok, %{decision: :completed, cleanup: %{status: :clean}}} =
+             ASM.await_attempt(next.attempt)
+
+    close_resumed.()
 
     hidden_run_started =
       Enum.find(events, fn

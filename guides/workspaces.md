@@ -126,7 +126,7 @@ does not masquerade as current activity. Terminal `last_action` and
 schema: prompt_runner.workspace/v1
 id: operator-packet
 requires:
-  prompt_runner: ">= 0.13.1 and < 0.14.0"
+  prompt_runner: ">= 0.15.0 and < 0.16.0"
   capabilities:
     - verifier.argv
     - agent_control.linear

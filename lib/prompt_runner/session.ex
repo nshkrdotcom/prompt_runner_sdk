@@ -32,12 +32,14 @@ defmodule PromptRunner.Session do
          {:ok, session_opts, stream_opts} <- build_asm_options(provider, llm_config),
          {:ok, session} <- ASM.start_session(session_opts),
          {:ok, state_ref} <- start_state_ref(provider, llm_config, session, session_opts) do
-      stream = build_stream(session, prompt, stream_opts, provider, state_ref)
+      {stream, attempt} =
+        build_stream(session, prompt, stream_opts, provider, state_ref, llm_config)
 
       meta =
         build_meta(provider, llm_config, session, session_opts, stream_opts, state_ref)
+        |> put_attempt(attempt)
 
-      {:ok, stream, close_fun(session, state_ref), meta}
+      {:ok, stream, close_fun(session, state_ref, attempt), meta}
     end
   end
 
@@ -53,14 +55,16 @@ defmodule PromptRunner.Session do
          {:ok, session_opts, stream_opts} <- build_asm_options(provider, llm_config),
          {:ok, session, state_ref} <- ensure_resume_session(provider, meta, session_opts),
          stream_opts <- Keyword.put(stream_opts, :continuation, continuation) do
-      stream = build_stream(session, prompt, stream_opts, provider, state_ref)
+      {stream, attempt} =
+        build_stream(session, prompt, stream_opts, provider, state_ref, llm_config)
 
       next_meta =
         build_meta(provider, llm_config, session, session_opts, stream_opts, state_ref)
+        |> put_attempt(attempt)
         |> Map.put(:recovery_attempt?, true)
         |> Map.put(:continuation, continuation)
 
-      {:ok, stream, close_fun(session, state_ref), next_meta}
+      {:ok, stream, close_fun(session, state_ref, attempt), next_meta}
     end
   end
 
@@ -161,13 +165,27 @@ defmodule PromptRunner.Session do
     build_run_opts(llm_config)
   end
 
-  defp build_stream(session, prompt, stream_opts, provider, state_ref) do
-    session
-    |> ASM.stream(prompt, stream_opts)
-    |> Stream.flat_map(fn event ->
-      capture_event_state(state_ref, event)
-      bridge_event(event, provider)
-    end)
+  defp put_attempt(meta, nil), do: meta
+  defp put_attempt(meta, h), do: Map.put(meta, :attempt, h)
+
+  defp build_stream(session, prompt, stream_opts, provider, state_ref, config) do
+    {events, h} =
+      if Map.get(config, :settlement) == true do
+        {:ok, events, h} = ASM.stream_attempt(session, prompt, stream_opts)
+        {events, h}
+      else
+        {ASM.stream(session, prompt, stream_opts), nil}
+      end
+
+    update_state_ref(state_ref, %{attempt_id: h && h.attempt_id})
+
+    stream =
+      Stream.flat_map(events, fn event ->
+        capture_event_state(state_ref, event)
+        bridge_event(event, provider)
+      end)
+
+    {stream, h}
   end
 
   defp ensure_resume_session(provider, meta, session_opts) do
@@ -243,10 +261,15 @@ defmodule PromptRunner.Session do
     Agent.start_link(fn -> state end)
   end
 
-  defp close_fun(session, state_ref) do
+  defp close_fun(session, state_ref, attempt) do
     fn ->
-      safe_stop_session(session)
-      safe_stop_state_ref(state_ref)
+      if attempt, do: ASM.cancel_attempt(attempt, :consumer_closed)
+
+      if current_state_value(state_ref, :attempt_id) == (attempt && attempt.attempt_id) do
+        safe_stop_session(session)
+        safe_stop_state_ref(state_ref)
+      end
+
       :ok
     end
   end

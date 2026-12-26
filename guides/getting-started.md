@@ -1,13 +1,13 @@
 # Getting Started
 
-This guide targets `prompt_runner_sdk ~> 0.14.0`.
+This guide targets `prompt_runner_sdk ~> 0.15.0`.
 
 ## Install
 
 ```elixir
 def deps do
   [
-    {:prompt_runner_sdk, "~> 0.14.0"}
+    {:prompt_runner_sdk, "~> 0.15.0"}
   ]
 end
 ```

@@ -150,7 +150,7 @@ Require the feature in the workspace manifest:
 
 ```yaml
 requires:
-  prompt_runner: ">= 0.13.1 and < 0.14.0"
+  prompt_runner: ">= 0.15.0 and < 0.16.0"
   capabilities:
     - agent_control.linear
     - verifier.argv

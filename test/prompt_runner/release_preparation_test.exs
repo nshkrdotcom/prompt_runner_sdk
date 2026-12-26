@@ -19,13 +19,13 @@ defmodule PromptRunner.ReleasePreparationTest do
     mix_source = File.read!(Path.expand("../../mix.exs", __DIR__))
 
     assert mix_source =~
-             ~s|sibling_dep(:agent_session_manager, "~> 0.18.0", "../agent_session_manager")|
+             ~s|sibling_dep(:agent_session_manager, "~> 0.19.0", "../agent_session_manager")|
 
     assert mix_source =~
-             ~s|sibling_dep(:cli_subprocess_core, "~> 0.12.0", "../cli_subprocess_core")|
+             ~s|sibling_dep(:cli_subprocess_core, "~> 0.13.0", "../cli_subprocess_core")|
 
     assert mix_source =~ ":execution_plane_process"
-    assert mix_source =~ "~> 0.3.6"
+    assert mix_source =~ "~> 0.4.0"
   end
 
   test "mix.exs version matches the newest CHANGELOG entry" do

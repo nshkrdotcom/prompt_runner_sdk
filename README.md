@@ -14,7 +14,7 @@
 </p>
 
 Prompt Runner SDK executes packetized prompt workflows against local
-repositories. This README targets `prompt_runner_sdk ~> 0.14.0`.
+repositories. This README targets `prompt_runner_sdk ~> 0.15.0`.
 
 For unattended or multi-operator packets, use an installed escript plus an
 operator [workspace](guides/workspaces.md). Workspaces replace PID files,
@@ -100,7 +100,7 @@ The same runtime is exposed through public Elixir modules and the CLI.
 ```elixir
 def deps do
   [
-    {:prompt_runner_sdk, "~> 0.14.0"}
+    {:prompt_runner_sdk, "~> 0.15.0"}
   ]
 end
 ```
@@ -526,6 +526,10 @@ Use any of these:
 - [Multi-Repository Packets](guides/multi-repo.md)
 - [Rendering Modes](guides/rendering.md)
 - [Architecture](guides/architecture.md)
+
+## Observing cleanup
+
+Pass `settlement: true` to `PromptRunner.Session.start_stream/2` or `resume_stream/3` to receive an attempt handle in session metadata. A cancellation acknowledgment records a decision. A clean receipt confirms closure of the dedicated transport only. It cannot certify descendant or remote provider termination. Await the handle within 30 seconds of settlement.
 
 ## License
 
