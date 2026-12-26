@@ -244,7 +244,7 @@ defmodule PromptRunner.Control.Snapshot do
     "claude" => :claude,
     "codex" => :codex,
     "amp" => :amp,
-    "cursor" => :cursor,
+    "grok" => :grok,
     "antigravity" => :antigravity,
     "simulated" => :simulated
   }

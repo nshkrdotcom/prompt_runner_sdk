@@ -219,7 +219,7 @@ defmodule PromptRunner.PacketTest do
     assert llm.codex_thread_opts.additional_directories == [extra]
   end
 
-  test "packet planning preserves Cursor and Antigravity option sections" do
+  test "packet planning preserves Grok and Antigravity option sections" do
     root = FSHelpers.tmp_dir("prompt_runner_packet_root")
     repo = FSHelpers.git_repo!("prompt_runner_packet_repo")
     on_exit(fn -> File.rm_rf!(root) end)
@@ -232,11 +232,11 @@ defmodule PromptRunner.PacketTest do
       """
       ---
       name: "provider-surface"
-      provider: "cursor"
-      model: "composer"
+      provider: "grok"
+      model: "grok-4.7"
       sdk_opts:
         debug: true
-      cursor_opts:
+      grok_opts:
         mode: "plan"
         approve_mcps: true
       antigravity_opts:
@@ -275,9 +275,9 @@ defmodule PromptRunner.PacketTest do
     )
 
     assert {:ok, plan} = PromptRunner.plan(packet.root, interface: :cli)
-    assert plan.config.llm_sdk == :cursor
+    assert plan.config.llm_sdk == :grok
     assert plan.config.sdk_opts == %{"debug" => true}
-    assert plan.config.cursor_opts == %{"approve_mcps" => true, "mode" => "plan"}
+    assert plan.config.grok_opts == %{"approve_mcps" => true, "mode" => "plan"}
     assert plan.config.antigravity_opts["sandbox"] == true
 
     llm = Config.llm_for_prompt(plan.config, hd(plan.prompts))

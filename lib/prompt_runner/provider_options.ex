@@ -55,8 +55,9 @@ defmodule PromptRunner.ProviderOptions do
       :mcp_config,
       :tools
     ],
-    cursor: [
+    grok: [
       :model,
+      :reasoning_effort,
       :mode,
       :sandbox,
       :approve_mcps,
@@ -84,7 +85,7 @@ defmodule PromptRunner.ProviderOptions do
     claude: MapSet.new([:system_prompt, :append_system_prompt, :max_turns, :permission_mode]),
     codex: MapSet.new([:system_prompt, :permission_mode]),
     amp: MapSet.new([:permission_mode]),
-    cursor: MapSet.new([:permission_mode]),
+    grok: MapSet.new([:permission_mode]),
     antigravity: MapSet.new([:permission_mode])
   }
 
@@ -93,7 +94,7 @@ defmodule PromptRunner.ProviderOptions do
     codex_opts: :codex,
     codex_thread_opts: :codex,
     amp_opts: :amp,
-    cursor_opts: :cursor,
+    grok_opts: :grok,
     antigravity_opts: :antigravity
   }
 

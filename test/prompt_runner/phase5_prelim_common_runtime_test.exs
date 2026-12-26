@@ -106,9 +106,9 @@ defmodule PromptRunner.Phase5PrelimCommonRuntimeTest do
       {:amp, "phase5prelim://prompt-runner/amp",
        ~s({"type":"message_streamed","delta":"amp prompt runner","session_id":"amp-pr"}\n),
        "amp prompt runner"},
-      {:cursor, "phase5prelim://prompt-runner/cursor",
-       ~s({"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"cursor prompt runner"}]},"session_id":"cursor-pr","timestamp_ms":1001}\n),
-       "cursor prompt runner"},
+      {:grok, "phase5prelim://prompt-runner/grok",
+       ~s({"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"grok prompt runner"}]},"session_id":"grok-pr","timestamp_ms":1001}\n),
+       "grok prompt runner"},
       {:antigravity, "phase5prelim://prompt-runner/antigravity", "antigravity prompt runner\n",
        "antigravity prompt runner"}
     ]
@@ -117,6 +117,6 @@ defmodule PromptRunner.Phase5PrelimCommonRuntimeTest do
   defp model_for(:claude), do: "sonnet"
   defp model_for(:codex), do: "gpt-6.1-sol"
   defp model_for(:amp), do: "amp-1"
-  defp model_for(:cursor), do: "composer"
+  defp model_for(:grok), do: "grok-4.7"
   defp model_for(:antigravity), do: "default"
 end

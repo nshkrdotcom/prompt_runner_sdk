@@ -14,7 +14,7 @@
 </p>
 
 Prompt Runner SDK executes packetized prompt workflows against local
-repositories. This README targets `prompt_runner_sdk ~> 0.13.2`.
+repositories. This README targets `prompt_runner_sdk ~> 0.14.0`.
 
 For unattended or multi-operator packets, use an installed escript plus an
 operator [workspace](guides/workspaces.md). Workspaces replace PID files,
@@ -91,7 +91,7 @@ The same runtime is exposed through public Elixir modules and the CLI.
 - concise plan, start, watch, stop, and control commands by prepared workspace id
 - zero-dependency simulation for retry, repair, and resume demos
 - public packet/profile/runtime APIs plus matching CLI commands
-- Claude, Codex, Amp, Cursor, and Antigravity support through
+- Claude, Codex, Amp, Grok, and Antigravity support through
   `agent_session_manager`
 - no direct provider SDK dependencies required in host applications
 
@@ -100,7 +100,7 @@ The same runtime is exposed through public Elixir modules and the CLI.
 ```elixir
 def deps do
   [
-    {:prompt_runner_sdk, "~> 0.13.2"}
+    {:prompt_runner_sdk, "~> 0.14.0"}
   ]
 end
 ```
@@ -111,7 +111,7 @@ mix deps.get
 
 Prompt Runner is an explicit `agent_session_manager` core-lane client. Host
 projects do not need `codex_sdk`, `claude_agent_sdk`, `amp_sdk`,
-`cursor_cli_sdk`, or `antigravity_cli_sdk` just to use Prompt Runner.
+`grok_cli_sdk`, or `antigravity_cli_sdk` just to use Prompt Runner.
 
 `gemini_cli_sdk` is retired. Antigravity is the Google coding-agent provider;
 `gemini_ex` remains a separate model API SDK and is not a Prompt Runner coding

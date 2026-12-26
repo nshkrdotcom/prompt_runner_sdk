@@ -1,9 +1,7 @@
-if bootstrap = System.get_env("MIX_WORKSPACE_OPS_BOOTSTRAP"), do: Code.require_file(bootstrap)
-
 defmodule PromptRunner.MixProject do
   use Mix.Project
 
-  @version "0.13.2"
+  @version "0.14.0"
   @source_url "https://github.com/nshkrdotcom/prompt_runner_sdk"
   @homepage_url "https://hex.pm/packages/prompt_runner_sdk"
   @docs_url "https://hexdocs.pm/prompt_runner_sdk"
@@ -39,23 +37,62 @@ defmodule PromptRunner.MixProject do
 
   defp deps do
     [
-      workspace_dep({:agent_session_manager, "~> 0.17.7"}),
-      workspace_dep({:cli_subprocess_core, "~> 0.10.2"}),
-      workspace_dep({:execution_plane_process, "~> 0.3.3"}),
-      {:jason, "~> 1.4.5"},
-      {:yaml_elixir, "~> 2.12.2"},
-      {:mox, "~> 1.3.2", only: :test},
-      {:ex_doc, "~> 0.40.5", only: :dev, runtime: false},
-      # 1.7.19+ tokenizes Elixir 1.20 sigils; older releases crash on them.
-      {:credo, "~> 1.7.19", only: [:dev, :test], runtime: false},
-      {:dialyxir, "~> 1.4.9", only: :dev, runtime: false}
-    ]
+      sibling_dep(:agent_session_manager, "~> 0.18.0", "../agent_session_manager"),
+      sibling_dep(:cli_subprocess_core, "~> 0.12.0", "../cli_subprocess_core"),
+      sibling_dep(
+        :execution_plane_process,
+        "~> 0.3.6",
+        "../execution_plane/runtimes/execution_plane_process"
+      )
+    ] ++
+      local_ground_overrides() ++
+      [
+        {:jason, "~> 1.4.5"},
+        {:yaml_elixir, "~> 2.12.2"},
+        {:mox, "~> 1.3.2", only: :test},
+        {:ex_doc, "~> 0.40.5", only: :dev, runtime: false},
+        # 1.7.19+ tokenizes Elixir 1.20 sigils; older releases crash on them.
+        {:credo, "~> 1.7.19", only: [:dev, :test], runtime: false},
+        {:dialyxir, "~> 1.4.9", only: :dev, runtime: false}
+      ]
   end
 
-  defp workspace_dep(committed) do
-    if function_exported?(MixWorkspaceOpsBootstrap, :dep, 2),
-      do: apply(MixWorkspaceOpsBootstrap, :dep, [committed, __DIR__]),
-      else: committed
+  defp sibling_dep(app, requirement, relative_path) do
+    if local_sibling?(relative_path) do
+      {app, path: relative_path, override: true}
+    else
+      {app, requirement}
+    end
+  end
+
+  defp local_sibling?(relative_path) do
+    not hex_packaging_task?() and
+      not Enum.member?(Path.split(__DIR__), "deps") and
+      File.exists?(Path.expand(Path.join(relative_path, "mix.exs"), __DIR__))
+  end
+
+  defp hex_packaging_task? do
+    Enum.any?(System.argv(), &(&1 in ["hex.build", "hex.publish"]))
+  end
+
+  defp local_ground_overrides do
+    if local_sibling?("../ground_plane/core/ground_plane_contracts") and
+         local_sibling?("../ground_plane/core/persistence_policy") do
+      [
+        sibling_dep(
+          :ground_plane_contracts,
+          "~> 0.1.1",
+          "../ground_plane/core/ground_plane_contracts"
+        ),
+        sibling_dep(
+          :ground_plane_persistence_policy,
+          "~> 0.1.0",
+          "../ground_plane/core/persistence_policy"
+        )
+      ]
+    else
+      []
+    end
   end
 
   defp description do

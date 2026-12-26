@@ -146,7 +146,7 @@ freely, and what makes amendment a different verb.
 
 | lane | stdin | how a steer arrives |
 |------|-------|---------------------|
-| `claude`, `codex`, `amp`, `cursor`, `antigravity` | closed at start | the turn is interrupted and the same provider thread is resumed with the steer as its next prompt |
+| `claude`, `codex`, `amp`, `grok`, `antigravity` | closed at start | the turn is interrupted and the same provider thread is resumed with the steer as its next prompt |
 
 Which one applies is the provider profile's own transport fact —
 `CliSubprocessCore.ProviderProfile.accepts_input_after_start?/1` — not a list of

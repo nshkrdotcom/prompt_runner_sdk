@@ -488,9 +488,9 @@ defmodule PromptRunner.ConfigTest do
         commit_messages_file: "commit-messages.txt",
         progress_file: ".progress",
         log_dir: "logs",
-        model: "composer",
+        model: "grok-4.7",
         llm: %{
-          sdk: "cursor_cli_sdk",
+          sdk: "grok_cli_sdk",
           permission_mode: :accept_edits,
           prompt_overrides: %{
             "02" => %{sdk: "amp_sdk", permission_mode: "dangerously_allow_all"}
@@ -501,7 +501,7 @@ defmodule PromptRunner.ConfigTest do
     )
 
     assert {:error, errors} = Config.load(config_path)
-    assert {:permission_mode, {:invalid_permission_mode, :cursor, :auto}} in errors
+    assert {:permission_mode, {:invalid_permission_mode, :grok, :auto}} in errors
   end
 
   test "rejects prompt overrides that switch onto an unsupported permission mode" do
@@ -534,7 +534,7 @@ defmodule PromptRunner.ConfigTest do
           sdk: "claude_agent_sdk",
           permission_mode: :bypass,
           prompt_overrides: %{
-            "02" => %{sdk: "cursor_cli_sdk", permission_mode: :accept_edits}
+            "02" => %{sdk: "grok_cli_sdk", permission_mode: :accept_edits}
           }
         }
       }
@@ -543,8 +543,7 @@ defmodule PromptRunner.ConfigTest do
 
     assert {:error, errors} = Config.load(config_path)
 
-    assert {{:prompt_override, "02", :permission_mode},
-            {:invalid_permission_mode, :cursor, :auto}} in errors
+    assert {{:prompt_override, "02", :permission_mode}, {:invalid_permission_mode, :grok, :auto}} in errors
   end
 
   test "rejects unsupported codex_thread_opts keys at config load" do

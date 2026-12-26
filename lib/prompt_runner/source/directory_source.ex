@@ -186,7 +186,7 @@ defmodule PromptRunner.Source.DirectorySource do
       "codex_opts",
       "codex_thread_opts",
       "amp_opts",
-      "cursor_opts",
+      "grok_opts",
       "antigravity_opts",
       "cli_confirmation",
       "timeout",

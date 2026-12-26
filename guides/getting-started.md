@@ -1,13 +1,13 @@
 # Getting Started
 
-This guide targets `prompt_runner_sdk ~> 0.13.2`.
+This guide targets `prompt_runner_sdk ~> 0.14.0`.
 
 ## Install
 
 ```elixir
 def deps do
   [
-    {:prompt_runner_sdk, "~> 0.13.2"}
+    {:prompt_runner_sdk, "~> 0.14.0"}
   ]
 end
 ```
@@ -25,7 +25,7 @@ Set the CLI credentials your chosen provider expects:
 | Claude | `ANTHROPIC_API_KEY` |
 | Codex | `OPENAI_API_KEY` |
 | Amp | `AMP_API_KEY` |
-| Cursor | native `agent` login or inherited `CURSOR_API_KEY` |
+| Grok | native `grok` login or inherited `XAI_API_KEY` |
 | Antigravity | native `agy` login or inherited `ANTIGRAVITY_API_KEY` |
 
 Gemini CLI support is retired. Antigravity is the current Google coding-agent

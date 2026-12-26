@@ -997,11 +997,11 @@ defmodule PromptRunner.Session do
     end
   end
 
-  defp provider_opts(:cursor, llm_config) do
-    with {:ok, _cwd} <- require_cwd(llm_config, :cursor) do
+  defp provider_opts(:grok, llm_config) do
+    with {:ok, _cwd} <- require_cwd(llm_config, :grok) do
       provider_opts_from_sections(
         llm_config,
-        ProviderOptions.keys_for(:cursor),
+        ProviderOptions.keys_for(:grok),
         []
         |> maybe_put(:model, llm_config[:model])
       )
@@ -1063,7 +1063,7 @@ defmodule PromptRunner.Session do
         {:ok, :claude} -> [llm_config[:claude_opts]]
         {:ok, :codex} -> [llm_config[:codex_opts], llm_config[:codex_thread_opts]]
         {:ok, :amp} -> [llm_config[:amp_opts]]
-        {:ok, :cursor} -> [llm_config[:cursor_opts]]
+        {:ok, :grok} -> [llm_config[:grok_opts]]
         {:ok, :antigravity} -> [llm_config[:antigravity_opts]]
         _ -> []
       end
@@ -1169,7 +1169,7 @@ defmodule PromptRunner.Session do
     candidate = llm_config[:provider] || llm_config[:sdk]
 
     case LLMFacade.normalize_provider(candidate) do
-      provider when provider in [:claude, :codex, :amp, :cursor, :antigravity] ->
+      provider when provider in [:claude, :codex, :amp, :grok, :antigravity] ->
         {:ok, provider}
 
       {:error, reason} ->

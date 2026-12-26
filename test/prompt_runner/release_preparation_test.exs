@@ -18,9 +18,14 @@ defmodule PromptRunner.ReleasePreparationTest do
     assert project[:elixir] == "~> 1.19"
     mix_source = File.read!(Path.expand("../../mix.exs", __DIR__))
 
-    assert mix_source =~ ~s|workspace_dep({:agent_session_manager, "~> 0.17.7"})|
-    assert mix_source =~ ~s|workspace_dep({:cli_subprocess_core, "~> 0.10.2"})|
-    assert mix_source =~ ~s|workspace_dep({:execution_plane_process, "~> 0.3.3"})|
+    assert mix_source =~
+             ~s|sibling_dep(:agent_session_manager, "~> 0.18.0", "../agent_session_manager")|
+
+    assert mix_source =~
+             ~s|sibling_dep(:cli_subprocess_core, "~> 0.12.0", "../cli_subprocess_core")|
+
+    assert mix_source =~ ":execution_plane_process"
+    assert mix_source =~ "~> 0.3.6"
   end
 
   test "mix.exs version matches the newest CHANGELOG entry" do

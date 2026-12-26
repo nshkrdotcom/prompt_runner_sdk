@@ -1,7 +1,7 @@
 # Provider Guide
 
 Prompt Runner delegates provider execution to `agent_session_manager`.
-This guide targets `prompt_runner_sdk ~> 0.13.2`.
+This guide targets `prompt_runner_sdk ~> 0.14.0`.
 
 Supported providers:
 
@@ -10,7 +10,7 @@ Supported providers:
 | Claude | `:claude` | `claude` |
 | Codex | `:codex` | `codex` |
 | Amp | `:amp` | `amp` |
-| Cursor | `:cursor` | `agent` |
+| Grok | `:grok` | `grok` |
 | Antigravity | `:antigravity` | `agy` |
 | Simulated | `:simulated` | built in |
 
@@ -68,7 +68,7 @@ Normalized shared permission modes:
 Not every provider accepts every mode. Prompt Runner delegates the decision to
 `ASM.Permission.normalize/2`, so an unsupported pairing fails at config load
 with `{:invalid_permission_mode, provider, mode}` rather than at launch.
-Cursor and Antigravity reject `auto`, and Antigravity also rejects `plan`.
+Grok and Antigravity reject `auto`, and Antigravity also rejects `plan`.
 
 ## Normalized Common Options
 
@@ -81,7 +81,7 @@ in any provider option map:
   to the CLI instead of failing validation
 - `completion_only` — a no-write, no-approval posture; supported by Claude and
   Codex, and rejected with a typed capability error by Amp, Antigravity, and
-  Cursor
+  Grok
 - `output_schema` — structured output, gated by the `structured_output`
   capability (Claude sends an inline JSON schema, Codex a schema file path)
 - `transport_headless_timeout_ms` — the finite bound used to reap an orphaned
@@ -96,10 +96,10 @@ surface supports them:
 - `codex_opts`
 - `codex_thread_opts`
 - `amp_opts`
-- `cursor_opts`
+- `grok_opts`
 - `antigravity_opts`
 
-Cursor and Antigravity accept only the option keys exposed by their current
+Grok and Antigravity accept only the option keys exposed by their current
 ASM core profiles. Unsupported keys fail during config validation instead of
 being forwarded as arbitrary CLI flags.
 

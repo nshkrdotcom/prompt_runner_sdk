@@ -1,6 +1,6 @@
 # Packet Manifest Reference
 
-Prompt Runner 0.13.2 uses two primary authoring files:
+Prompt Runner 0.14.0 uses two primary authoring files:
 
 - `prompt_runner_packet.md`
 - `*.prompt.md`
@@ -104,7 +104,7 @@ Provider-specific keys:
 - `codex_opts`
 - `codex_thread_opts`
 - `amp_opts`
-- `cursor_opts`
+- `grok_opts`
 - `antigravity_opts`
 - `system_prompt`
 - `append_system_prompt`
@@ -158,7 +158,7 @@ In this mode:
 - an unrecorded prompt is never preflight-completed from stale structural
   files; completed IDs in durable progress remain excluded by `--remaining`.
 
-The supported 0.13.2 combinations are omitted/`verifier_owned` plus `fail`, or
+The supported 0.14.0 combinations are omitted/`verifier_owned` plus `fail`, or
 `agent_owned` plus `repeat`. Packet plan construction and strict lint reject
 other values, executable verifier commands in agent-owned mode, and clean-only
 completion.
@@ -287,7 +287,7 @@ Prompt-local execution overrides:
 - `codex_opts`
 - `codex_thread_opts`
 - `amp_opts`
-- `cursor_opts`
+- `grok_opts`
 - `antigravity_opts`
 - `cli_confirmation`
 - `timeout`
@@ -315,7 +315,7 @@ recovery:
 
 ## Completion Contract Keys
 
-Prompt Runner 0.13.2 supports:
+Prompt Runner 0.14.0 supports:
 
 - `files_exist`
 - `files_absent`

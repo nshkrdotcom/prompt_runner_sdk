@@ -998,15 +998,15 @@ defmodule PromptRunner.RunnerTest do
               }} = Runner.check_provider_runtime(:amp)
     end
 
-    test "returns ASM core-lane runtime info for :cursor" do
+    test "returns ASM core-lane runtime info for :grok" do
       assert {:ok,
               %{
-                provider: :cursor,
+                provider: :grok,
                 lane: :core,
-                cli_command: "agent",
-                cli_path_env: "CURSOR_CLI_PATH",
-                core_profile_id: :cursor
-              }} = Runner.check_provider_runtime(:cursor)
+                cli_command: "grok",
+                cli_path_env: "GROK_CLI_PATH",
+                core_profile_id: :grok
+              }} = Runner.check_provider_runtime(:grok)
     end
 
     test "returns ASM core-lane runtime info for :antigravity" do

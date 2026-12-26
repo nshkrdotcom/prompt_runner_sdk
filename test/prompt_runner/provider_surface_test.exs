@@ -8,7 +8,8 @@ defmodule PromptRunner.ProviderSurfaceTest do
     assert LLMFacade.normalize_provider("claude_agent_sdk") == :claude
     assert LLMFacade.normalize_provider("codex_sdk") == :codex
     assert LLMFacade.normalize_provider("amp_sdk") == :amp
-    assert LLMFacade.normalize_provider("cursor_agent") == :cursor
+    assert LLMFacade.normalize_provider("grok") == :grok
+    assert LLMFacade.normalize_provider("grok_cli_sdk") == :grok
     assert LLMFacade.normalize_provider("antigravity_cli_sdk") == :antigravity
 
     assert {:error, {:invalid_llm_sdk, "gemini"}} = LLMFacade.normalize_provider("gemini")
@@ -17,14 +18,14 @@ defmodule PromptRunner.ProviderSurfaceTest do
              LLMFacade.normalize_provider("gemini_cli_sdk")
   end
 
-  test "publishes provider-specific Cursor and Antigravity option sections" do
-    assert ProviderOptions.section_provider(:cursor_opts) == :cursor
+  test "publishes provider-specific Grok and Antigravity option sections" do
+    assert ProviderOptions.section_provider(:grok_opts) == :grok
     assert ProviderOptions.section_provider(:antigravity_opts) == :antigravity
     assert ProviderOptions.section_provider(:gemini_opts) == nil
 
     assert :ok =
-             ProviderOptions.validate_section(:cursor_opts, %{
-               model: "composer",
+             ProviderOptions.validate_section(:grok_opts, %{
+               model: "grok-4.7",
                mode: :plan,
                sandbox: true,
                approve_mcps: true,
@@ -56,7 +57,7 @@ defmodule PromptRunner.ProviderSurfaceTest do
       transport_headless_timeout_ms: 5_000
     }
 
-    for section <- [:claude_opts, :codex_opts, :amp_opts, :cursor_opts, :antigravity_opts] do
+    for section <- [:claude_opts, :codex_opts, :amp_opts, :grok_opts, :antigravity_opts] do
       assert :ok = ProviderOptions.validate_section(section, common),
              "expected #{section} to accept the normalized common options"
     end

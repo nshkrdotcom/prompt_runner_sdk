@@ -175,7 +175,7 @@ defmodule PromptRunner.Plan do
       codex_opts: option_or_default(opts, :codex_opts, %{}),
       codex_thread_opts: option_or_default(opts, :codex_thread_opts, %{}),
       amp_opts: option_or_default(opts, :amp_opts, %{}),
-      cursor_opts: option_or_default(opts, :cursor_opts, %{}),
+      grok_opts: option_or_default(opts, :grok_opts, %{}),
       antigravity_opts: option_or_default(opts, :antigravity_opts, %{}),
       system_prompt: opts[:system_prompt],
       append_system_prompt: opts[:append_system_prompt],
@@ -514,7 +514,7 @@ defmodule PromptRunner.Plan do
     "codex_opts" => :codex_opts,
     "codex_thread_opts" => :codex_thread_opts,
     "amp_opts" => :amp_opts,
-    "cursor_opts" => :cursor_opts,
+    "grok_opts" => :grok_opts,
     "antigravity_opts" => :antigravity_opts,
     "system_prompt" => :system_prompt,
     "append_system_prompt" => :append_system_prompt,
@@ -571,7 +571,7 @@ defmodule PromptRunner.Plan do
               :codex_opts,
               :codex_thread_opts,
               :amp_opts,
-              :cursor_opts,
+              :grok_opts,
               :antigravity_opts
             ] and
               is_map(value) do
