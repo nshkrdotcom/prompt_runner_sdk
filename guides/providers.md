@@ -177,3 +177,12 @@ launched command args as the proof source.
 The provider `cwd` is the first targeted repo for the prompt. Additional repo
 paths are projected into Codex additional directories when they are part of the
 prompt target set.
+
+## Stopping a dedicated run
+
+Set `settlement: true` in the LLM configuration for `PromptRunner.Session.start_stream/2` or `resume_stream/3`. The returned metadata includes `meta.attempt`. Invoke the close function to request cancellation, then call `ASM.await_attempt(meta.attempt, 6_000)`.
+
+A cancellation acknowledgment records the decision. Check the receipt for
+`:transport_closed` before reusing resources. A wait timeout leaves cleanup
+running. Local transport closure cannot prove descendant exit, remote
+termination or the end of billing.
