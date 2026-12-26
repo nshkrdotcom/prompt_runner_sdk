@@ -19,31 +19,18 @@ mock provider lane.
 
 ## Which Code The Examples Run Against
 
-Running `mix prompt_runner ...` from this repository always uses the **local
-working tree**, not the published package. Plain Mix uses the committed Hex
-requirements. A managed Mix Workspace Ops run may substitute eligible sibling
-or Git sources from Portfolio Registry without changing this checkout.
-
-Check what you are actually about to run:
-
-```bash
-mix deps.sources
-```
-
-To exercise the **published** stack, use Prompt Runner from Hex in a throwaway
-project and copy an example packet into it:
+Commands run from this checkout use the local Prompt Runner code. To try
+the Hex package, add `{:prompt_runner_sdk, "~> 0.14.0"}` to a new project's
+dependencies and copy an example packet into it.
 
 ```bash
 mix new consumer && cd consumer
-# deps: {:prompt_runner_sdk, "~> 0.13.0"}
+# deps: {:prompt_runner_sdk, "~> 0.14.0"}
 mix deps.get
 cp -r ../prompt_runner_sdk/examples/single_repo_packet pkt
 bash pkt/setup.sh
 mix prompt_runner run pkt
 ```
-
-Nothing resolves to a sibling checkout there, so this is the honest check that
-a release works for a real consumer.
 
 ## Common Flow
 

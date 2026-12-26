@@ -2,15 +2,15 @@
   <img src="assets/prompt_runner_sdk.svg" alt="Prompt Runner SDK" width="200" height="200">
 </p>
 
-<h1 align="center">Prompt Runner SDK</h1>
+<p align="center">
+  <a href="https://github.com/nshkrdotcom/prompt_runner_sdk"><img src="https://img.shields.io/badge/GitHub-nshkrdotcom%2Fprompt__runner__sdk-24292e?logo=github" alt="GitHub"></a>
+  <a href="https://github.com/nshkrdotcom/prompt_runner_sdk/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License"></a>
+</p>
+
+# Prompt Runner SDK
 
 <p align="center">
   <strong>Packet-first prompt execution for Elixir, Mix, and local CLI workflows</strong>
-</p>
-
-<p align="center">
-  <a href="https://github.com/nshkrdotcom/prompt_runner_sdk"><img src="https://img.shields.io/badge/GitHub-nshkrdotcom%2Fprompt__runner__sdk-181717?logo=github" alt="GitHub"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License"></a>
 </p>
 
 Prompt Runner SDK executes packetized prompt workflows against local
@@ -527,42 +527,6 @@ Use any of these:
 - [Rendering Modes](guides/rendering.md)
 - [Architecture](guides/architecture.md)
 
-## Development
-
-```bash
-mix format --check-formatted
-mix compile --force --warnings-as-errors
-mix test
-mix credo --strict
-mix dialyzer
-mix docs
-```
-
-### Dependency Sources
-
-The committed dependency tuples for `agent_session_manager`,
-`cli_subprocess_core`, and `execution_plane_process` are ordinary Hex
-requirements. Plain `mix deps.get` therefore behaves normally in a standalone
-checkout and in a published package.
-
-For managed portfolio development, run the command through Mix Workspace Ops.
-MWO loads its process-scoped bootstrap, derives eligible local/Git/Hex
-coordinates from Portfolio Registry, and applies operator source preferences
-without adding repository-local policy files:
-
-```bash
-mix_workspace_ops run \
-  --project prompt_runner_sdk \
-  --registry /path/to/portfolio_registry/registry.json \
-  --checkout-root /path/to/checkouts \
-  -- mix deps.get
-```
-
-Source preferences are operator state, not committed repository semantics.
-Packaging remains Hex-only, and MWO uses context-keyed external dependency and
-build paths so managed runs do not mutate this checkout's `deps/`, `_build/`,
-or `mix.lock`.
-
 ## License
 
-MIT
+Licensed under the [MIT License](LICENSE).

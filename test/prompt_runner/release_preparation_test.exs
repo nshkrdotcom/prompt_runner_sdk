@@ -143,7 +143,7 @@ defmodule PromptRunner.ReleasePreparationTest do
              ~s(<img src="assets/prompt_runner_sdk.svg" alt="Prompt Runner SDK" width="200" height="200">)
 
     assert readme =~ ~s(href="https://github.com/nshkrdotcom/prompt_runner_sdk")
-    assert readme =~ ~s(href="LICENSE")
+    assert readme =~ ~s(href="https://github.com/nshkrdotcom/prompt_runner_sdk/blob/main/LICENSE")
     assert length(Regex.scan(~r/img\.shields\.io/, readme)) == 2
   end
 end
